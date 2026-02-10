@@ -1,0 +1,129 @@
+<!-- post-auction.html - Create a new auction lot -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic metadata -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eastern Shore Auction | Post Auction</title>
+
+    <!-- Typography: calm, coastal, readable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main container -->
+    <main class="container" data-post-page>
+      <!-- Header block -->
+      <header class="header">
+        <div class="header-row">
+          <div>
+            <h1>Baldwin Co Auction House</h1>
+            <p>Local auctions from Baldwin County Alabama</p>
+          </div>
+          <nav class="nav-links">
+            <a href="index.html">Auctions</a>
+            <a href="ended-auctions.html">Ended</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="account.html">User Profile</a>
+            <a href="post-auction.html" aria-current="page">Post Auction</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Auth panel (email/password + Google) -->
+      <section class="auth-card" aria-label="Account access" data-auth-card>
+        <div class="auth-header">
+          <h2>Account</h2>
+          <span class="auth-status" data-auth-status>Checking sign-in...</span>
+        </div>
+        <div class="auth-fields" data-auth-fields>
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" placeholder="you@example.com" data-auth-email />
+          <label for="auth-password">Password</label>
+          <input
+            id="auth-password"
+            type="password"
+            placeholder="Minimum 6 characters"
+            data-auth-password
+          />
+        </div>
+        <div class="auth-actions" data-auth-actions>
+          <button type="button" data-auth-signin>Sign In</button>
+          <button type="button" data-auth-signup>Create Account</button>
+          <button type="button" data-auth-google>Sign In with Google</button>
+          <button type="button" data-post-auction>Post Auction</button>
+          <button type="button" data-auth-signout>Sign Out</button>
+        </div>
+        <div class="location-line" data-auth-message></div>
+      </section>
+
+      <!-- Post auction form -->
+      <section class="detail-card" data-post-section>
+        <h2>Post a New Auction</h2>
+        <form class="profile-form" data-post-form>
+          <label for="post-title">Item Title</label>
+          <input id="post-title" type="text" placeholder="e.g., Makita Miter Saw" data-post-title required />
+
+          <label for="post-description">Description</label>
+          <textarea
+            id="post-description"
+            rows="5"
+            placeholder="Condition, included accessories, known issues"
+            data-post-description
+            required
+          ></textarea>
+
+          <label for="post-city">
+            Town in Baldwin County where the auction item is located. Seller and auction winner to coordinate payment and delivery.
+          </label>
+          <input id="post-city" type="text" placeholder="e.g., Daphne" data-post-city required />
+
+          <label for="post-starting-bid">Starting Bid</label>
+          <input id="post-starting-bid" type="number" min="1" step="1" placeholder="100" data-post-starting-bid required />
+
+          <label>Auction Time</label>
+          <div class="quick-time-row">
+            <button type="button" class="quick-time" data-flash-minutes="1440">24 hr</button>
+            <button type="button" class="quick-time" data-flash-minutes="60">60 min</button>
+            <button type="button" class="quick-time" data-flash-minutes="30">30 min</button>
+            <button type="button" class="quick-time" data-flash-minutes="15">15 min</button>
+            <button type="button" class="quick-time" data-flash-minutes="5">5m Flash</button>
+          </div>
+
+          <label for="post-flash-start">Auction start (planned)</label>
+          <input
+            id="post-flash-start"
+            type="datetime-local"
+            data-post-flash-start
+            placeholder="Planned start time"
+          />
+
+          <label for="post-images">Photos (up to 3)</label>
+          <input id="post-images" type="file" accept="image/*" multiple data-post-images />
+
+          <button type="submit">Publish Auction</button>
+          <div class="location-line" data-post-upload-status></div>
+          <div class="location-line" data-post-message></div>
+        </form>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div>Baldwin County Alabama Auction House</div>
+        <div>Local pickup only</div>
+      </footer>
+    </main>
+
+    <!-- Data and app scripts -->
+    <script src="data.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

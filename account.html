@@ -1,0 +1,212 @@
+<!-- account.html - User account page for Eastern Shore Auction -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic metadata -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eastern Shore Auction House | User Profile</title>
+
+    <!-- Typography: calm, coastal, readable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main container -->
+    <main class="container" data-account-page>
+      <!-- Header block -->
+      <header class="header">
+        <div class="header-row">
+          <div>
+            <h1>Baldwin Co Auction House</h1>
+            <p>Local auctions from Baldwin County Alabama</p>
+          </div>
+          <nav class="nav-links">
+            <a href="index.html">Auctions</a>
+            <a href="ended-auctions.html">Ended</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="account.html" aria-current="page" data-account-link>User Profile</a>
+                <section class="auth-card" aria-label="Account access" data-auth-card>
+                  <div class="auth-header">
+                    <h2>Account</h2>
+                    <span class="auth-status" data-auth-status>Checking sign-in...</span>
+                  </div>
+                  <div class="auth-fields" data-auth-fields>
+                    <label for="auth-email">Email</label>
+                    <input id="auth-email" type="email" placeholder="you@example.com" data-auth-email />
+                    <label for="auth-password">Password</label>
+                    <input
+                      id="auth-password"
+                      type="password"
+                      placeholder="Minimum 6 characters"
+                      data-auth-password
+                    />
+                  </div>
+                  <div class="auth-actions" data-auth-actions>
+                    <button type="button" data-auth-signin>Sign In</button>
+                    <button type="button" data-auth-signup>Create Account</button>
+                    <button type="button" data-auth-google>Sign In with Google</button>
+                    <button type="button" data-post-auction>Post Auction</button>
+                    <button type="button" data-auth-signout>Sign Out</button>
+                  </div>
+                  <div class="location-line" data-auth-message></div>
+                </section>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Auth panel (email/password + Google) -->
+
+      <!-- Auth Modal (reusable, hidden by default) -->
+      <div class="modal-overlay is-hidden" data-auth-modal>
+        <div class="modal auth-modal">
+          <button type="button" class="modal-close" data-auth-close>&times;</button>
+          <h2>Sign In</h2>
+          <form class="auth-form" autocomplete="on">
+            <label for="modal-auth-email">Email</label>
+            <input id="modal-auth-email" type="email" data-auth-email required autocomplete="username" />
+            <label for="modal-auth-password">Password</label>
+            <input id="modal-auth-password" type="password" data-auth-password required autocomplete="current-password" minlength="6" />
+            <div class="auth-modal-actions">
+              <button type="submit" data-auth-signin>Sign In</button>
+              <button type="button" data-auth-signup>Create Account</button>
+            </div>
+            <div class="auth-error" data-auth-error></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Profile summary -->
+      <section class="detail-card" data-account-section>
+        <h2>Profile</h2>
+        <div class="profile-layout">
+          <div class="profile-photo" aria-hidden="true">
+            <img data-account-photo alt="User profile" />
+          </div>
+          <div class="profile-info">
+            <div class="profile-name" data-account-name>Not signed in</div>
+            <div class="profile-meta" data-account-created>Member since: —</div>
+            <div data-account-email>—</div>
+            <div data-account-bio>—</div>
+            <div data-account-rating>—</div>
+            <div data-account-payments>—</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Profile editor -->
+      <section class="detail-card" data-account-section data-account-editor>
+        <div class="edit-header">
+          <h2>Edit Profile</h2>
+          <button type="button" class="edit-toggle" data-edit-toggle>Edit Profile</button>
+        </div>
+        <form class="profile-form is-hidden" data-profile-form>
+          <label for="profile-display-name">Display Name</label>
+          <input id="profile-display-name" type="text" placeholder="Your name" data-profile-display-name />
+
+          <label for="profile-city">City</label>
+          <input id="profile-city" type="text" placeholder="Daphne / Fairhope / Spanish Fort" data-profile-city />
+
+          <label for="profile-phone">Phone</label>
+          <input id="profile-phone" type="tel" placeholder="(251) 555-1212" data-profile-phone />
+
+          <label for="profile-bio">Bio</label>
+          <textarea id="profile-bio" rows="4" placeholder="A little about you" data-profile-bio></textarea>
+
+          <label for="profile-avatar">Avatar</label>
+          <input id="profile-avatar" type="file" accept="image/*" data-profile-avatar />
+
+          <label>Accepted Payment Methods</label>
+          <div data-payment-methods>
+            <label><input type="checkbox" value="Cash" data-payment-method /> Cash</label>
+            <label><input type="checkbox" value="Cash App" data-payment-method /> Cash App</label>
+            <label><input type="checkbox" value="Venmo" data-payment-method /> Venmo</label>
+            <label><input type="checkbox" value="PayPal" data-payment-method /> PayPal</label>
+            <label><input type="checkbox" value="Zelle" data-payment-method /> Zelle</label>
+            <label><input type="checkbox" value="Apple Pay" data-payment-method /> Apple Pay</label>
+            <label><input type="checkbox" value="Google Pay" data-payment-method /> Google Pay</label>
+            <label><input type="checkbox" value="Check" data-payment-method /> Check</label>
+          </div>
+
+          <button type="submit">Save Profile</button>
+          <div class="location-line" data-upload-status></div>
+          <div class="location-line" data-profile-message></div>
+        </form>
+      </section>
+
+      <!-- Auctions won -->
+      <section class="detail-card" data-account-section>
+        <div class="edit-header">
+          <h2>Auctions Won</h2>
+          <button type="button" class="edit-toggle" data-collapse-won>Show</button>
+        </div>
+        <div class="table-wrap is-hidden" data-won-wrap>
+          <table class="account-table" data-won-table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Winning Bid</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody data-won-body>
+              <tr>
+                <td colspan="3">No wins yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Items sold -->
+      <section class="detail-card" data-account-section>
+        <div class="edit-header">
+          <h2>Items Sold</h2>
+          <button type="button" class="edit-toggle" data-collapse-sold>Show</button>
+        </div>
+        <div class="table-wrap is-hidden" data-sold-wrap>
+          <table class="account-table" data-sold-table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Final Bid</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody data-sold-body>
+              <tr>
+                <td colspan="3">No sales yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div>Baldwin County Alabama Auction House</div>
+        <div>Local pickup only</div>
+      </footer>
+    </main>
+
+    <div class="modal-overlay is-hidden" data-profile-rating-modal>
+      <div class="modal">
+        <button type="button" class="modal-close" data-profile-rating-close>Close</button>
+        <h3 data-profile-rating-title>User Reviews</h3>
+        <div class="location-line" data-profile-rating-summary></div>
+        <ul class="bid-history" data-profile-rating-list></ul>
+      </div>
+    </div>
+
+    <!-- Data and app scripts -->
+    <script src="data.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

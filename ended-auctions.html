@@ -1,0 +1,55 @@
+<!-- ended-auctions.html - Ended auctions list -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic metadata -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eastern Shore Auction House | Ended Auctions</title>
+
+    <!-- Typography: calm, coastal, readable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main container -->
+    <main class="container" data-ended-page>
+      <!-- Header block -->
+      <header class="header">
+        <div class="header-row">
+          <div>
+            <h1>Baldwin Co Auction House</h1>
+            <p>Local auctions from Baldwin County Alabama</p>
+          </div>
+          <nav class="nav-links">
+            <a href="index.html">Auctions</a>
+            <a href="ended-auctions.html" aria-current="page">Ended</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="account.html">User Profile</a>
+            <a href="post-auction.html">Post Auction</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Ended auction card grid -->
+      <section class="auction-grid" data-ended-grid aria-label="Ended auctions"></section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div>Baldwin County Alabama Auction House</div>
+        <div>Local pickup only</div>
+      </footer>
+    </main>
+
+    <!-- Data and app scripts -->
+    <script src="data.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

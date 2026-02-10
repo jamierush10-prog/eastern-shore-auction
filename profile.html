@@ -1,0 +1,127 @@
+<!-- profile.html - Public user profile page for Baldwin Co Auction House -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Basic metadata -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baldwin Co Auction House | User Profile</title>
+
+    <!-- Typography: calm, coastal, readable -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main container -->
+    <main class="container" data-account-page>
+      <!-- Header block -->
+      <header class="header">
+        <div class="header-row">
+          <div>
+            <h1>Baldwin Co Auction House</h1>
+            <p>Local auctions from Baldwin County Alabama</p>
+          </div>
+          <nav class="nav-links">
+            <a href="index.html">Auctions</a>
+            <a href="ended-auctions.html">Ended</a>
+            <a href="how-it-works.html">How It Works</a>
+            <a href="account.html" aria-current="page" data-account-link>User Profile</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- Profile summary -->
+      <section class="detail-card" data-account-section>
+        <h2>Profile</h2>
+        <div class="profile-layout">
+          <div class="profile-photo" aria-hidden="true">
+            <img data-account-photo alt="User profile" />
+          </div>
+          <div class="profile-info">
+            <div class="profile-name" data-account-name>Not signed in</div>
+            <div class="profile-meta" data-account-created>Member since: —</div>
+            <div data-account-email>—</div>
+            <div data-account-bio>—</div>
+            <div data-account-rating>—</div>
+            <div data-account-payments>—</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Auctions won -->
+      <section class="detail-card" data-account-section>
+        <div class="edit-header">
+          <h2>Auctions Won</h2>
+          <button type="button" class="edit-toggle" data-collapse-won>Show</button>
+        </div>
+        <div class="table-wrap is-hidden" data-won-wrap>
+          <table class="account-table" data-won-table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Winning Bid</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody data-won-body>
+              <tr>
+                <td colspan="3">No wins yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Items sold -->
+      <section class="detail-card" data-account-section>
+        <div class="edit-header">
+          <h2>Items Sold</h2>
+          <button type="button" class="edit-toggle" data-collapse-sold>Show</button>
+        </div>
+        <div class="table-wrap is-hidden" data-sold-wrap>
+          <table class="account-table" data-sold-table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Final Bid</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody data-sold-body>
+              <tr>
+                <td colspan="3">No sales yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div>Baldwin County Alabama Auction House</div>
+        <div>Local pickup only</div>
+      </footer>
+    </main>
+
+    <div class="modal-overlay is-hidden" data-profile-rating-modal>
+      <div class="modal">
+        <button type="button" class="modal-close" data-profile-rating-close>Close</button>
+        <h3 data-profile-rating-title>User Reviews</h3>
+        <div class="location-line" data-profile-rating-summary></div>
+        <ul class="bid-history" data-profile-rating-list></ul>
+      </div>
+    </div>
+
+    <!-- Data and app scripts -->
+    <script src="data.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
